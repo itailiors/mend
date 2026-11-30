@@ -1456,9 +1456,9 @@
 
     /* Diagnostic Toast */
     .toast {
-      position: absolute;
+      position: fixed; /* viewport-anchored so it stays visible when the page is scrolled */
       left: 50%;
-      top: 6px; /* over the Reharm Daily strip, not the MEND # · BPM · key header */
+      top: calc(6px + env(safe-area-inset-top, 0px)); /* over the Reharm Daily strip, not the MEND # · BPM · key header */
       transform: translateX(-50%) translateY(-10px);
       padding: 8px 14px;
       border-radius: var(--radius-pill);
