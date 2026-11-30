@@ -54,11 +54,11 @@ describe('buildDoneRecord', () => {
       puzzleNo: puzzle.puzzleNumber,
       status: 'done',
       score: 4,
-      scoreLabel: '4 taps · 0⭐',
+      scoreLabel: '4 checks · 0⭐',
       streak: 3,
       bestScore: 4,
       playedCount: 8,
-      shareText: '🩺 MEND: 4 taps · 0/4 ⭐',
+      shareText: '🩺 MEND: 4 checks · 0/4 ⭐',
       updatedAt: lateNight.getTime(),
     });
     expect(JSON.stringify(r).length).toBeLessThan(2048);

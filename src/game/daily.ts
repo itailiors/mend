@@ -102,9 +102,9 @@ export function buildDoneRecord(p: MendPuzzle, summary: MendSummary, stats: Dail
     ...base(p, stats, now),
     status: 'done',
     score: summary.totalTaps,
-    scoreLabel: `${summary.totalTaps} taps · ${summary.theoryAces}⭐`,
+    scoreLabel: `${summary.totalTaps} checks · ${summary.theoryAces}⭐`,
     tierIcon: STAMP_ICON[summary.stampId],
-    shareText: `🩺 MEND: ${summary.totalTaps} taps · ${summary.theoryAces}/4 ⭐`,
+    shareText: `🩺 MEND: ${summary.totalTaps} checks · ${summary.theoryAces}/4 ⭐`,
     labMove: labMoveFor(p),
   };
 }
