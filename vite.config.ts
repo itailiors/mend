@@ -1,7 +1,28 @@
+import { readFileSync } from 'node:fs';
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
 
 declare const process: { env: Record<string, string | undefined> };
+
+/** dist path → source path. Emitted un-hashed because the manifest and installers need stable URLs. */
+const STATIC_FILES: Record<string, string> = {
+  'manifest.webmanifest': './assets/brand/manifest.webmanifest',
+  'icons/icon-192.png': './assets/brand/icons/icon-192.png',
+  'icons/icon-512.png': './assets/brand/icons/icon-512.png',
+  'icons/icon-maskable-512.png': './assets/brand/icons/icon-maskable-512.png',
+};
+
+function staticFiles(): Plugin {
+  return {
+    name: 'mend-static-files',
+    apply: 'build',
+    generateBundle() {
+      for (const [fileName, src] of Object.entries(STATIC_FILES)) {
+        this.emitFile({ type: 'asset', fileName, source: readFileSync(new URL(src, import.meta.url)) });
+      }
+    },
+  };
+}
 
 /**
  * Link-preview crawlers need an absolute og:image. When SITE_URL is set at build time
@@ -39,7 +60,7 @@ function absoluteOgImage(siteUrl: string | undefined): Plugin {
 export default defineConfig({
   base: './',
   publicDir: false,
-  plugins: [absoluteOgImage(process.env.SITE_URL)],
+  plugins: [staticFiles(), absoluteOgImage(process.env.SITE_URL)],
   build: {
     target: 'es2020',
     sourcemap: false,
