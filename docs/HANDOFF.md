@@ -13,7 +13,7 @@ Daily "musical surgery" web game: a 4-bar Tone.js groove arrives with 4 sabotage
 
 ## Next 3 steps
 1. Listen on a real phone (iOS Safari with the silent switch on + Android): check the mix balance, Solo levels (FOCUS table in src/audio/engine.ts) and the unlock / "Tap to Resume Audio" flow. Audio was never checked by ear.
-2. Playtest Stage 4 difficulty: option subtitles show Roman numerals (e.g. "iv in Bb MAJ"), which give the answer away to theory-literate players with names on. Consider mood-neutral colour descriptions.
+2. Resolved 2026-12-03 (no code change): the Roman-numeral subtitles ("iv in Bb MAJ") are already hidden while Stage 4 is active or locked (renderCadence in src/ui/app.ts, since 9b0785b); they appear only after the fix, as a learning reveal. Colour-word subtitles were tried and rejected: "shimmer" / "bright note" / "dark minor" map one-to-one onto the Lydian / Dorian / borrowed-iv target pills. Stage 4 difficulty by ear still belongs in the phone playtest (step 1).
 3. Done 2026-12-01: project CLAUDE.md (2071e5c) and PWA manifest/icons like Reharm's (assets/brand/manifest.webmanifest, assets/brand/icons/ rendered from favicon.svg + icon-maskable.svg; emitted un-hashed by the staticFiles plugin in vite.config.ts).
 
 ## Decisions and why
