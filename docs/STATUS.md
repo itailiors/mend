@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-01
+updated: 2026-12-05
 project: Mend
 waiting_on_me:
   - Listen on a real iPhone/Android and judge the mix + Stage 4 difficulty
@@ -8,6 +8,7 @@ autonomous:
   - GitHub Actions deploys to Pages on every push to main
 missing:
   - Audio mix not verified by ear
+  - No analytics wired
 assets_pending: []
 analytics: ""
 next_optimize: ""
